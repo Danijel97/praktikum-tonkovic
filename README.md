@@ -1,3 +1,4 @@
+
 # Praktikum — DevOps i infrastruktura · projekt
 
 Ovo je tvoj osobni repozitorij za cijeli semestar. Sve vježbe i projekt nadograđuju **isti repo**: počinješ s malom aplikacijom, a završavaš s potpuno automatiziranim deploymentom na Kubernetes, s monitoringom i security provjerama.
@@ -130,7 +131,7 @@ Kopiraj u issue ili ga ažuriraj ovdje kako napreduješ.
 
 > Ispuni u 1. tjednu.
 
-- **Ime i prezime:**
-- **Aplikacija:**
-- **Komponente:**
-- **Stack (jezik, baza…):**
+- **Ime i prezime:** Danijel Tonkovic
+- **Aplikacija:** Rezultati amaterske lige- evidencija ekipa, utakmica i rezultata jedne amaterske lige, automatski izračun tablice i zakazani uvoz rezultata iz CSV-a.
+- **Komponente:**API, PostgreSQL, Redis i zakazani posao za uvoz rezultata. Redis sprema tablicu lige u cache koji se poništava nakon promjene rezultata.
+- **Stack (jezik, baza…):** Python 3.12, FastAPI, PostgreSQL i Redis
