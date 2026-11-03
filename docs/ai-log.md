@@ -21,6 +21,14 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 ## Zapisi
 
 <!-- Tvoji zapisi ispod ove linije. -->
+### 2026-11-03 · lab-02 · Provjera zauzeća diska
+
+- **Alat:** ChatGPT.
+- **Za što:** Pomoć pri izradi jednostavne Bash skripte za provjeru zauzeća diska.
+- **Što je predložio:** Skriptu scripts/check-disk.sh s podesivim pragom, provjerom unosa i izlaznim kodovima 0, 1 i 2.
+- **Što sam provjerio / ispravio:** Provjera sintakse prošla je bez greške. Dva uzastopna pokretanja vratila su 0, prag 0 vratio je upozorenje i kod 1, a unos abc grešku i kod 2.
+- **Što sam naučio:** Kako pročitati zauzeće diska, usporediti ga s pragom i izlaznim kodom razlikovati uspjeh, upozorenje i grešku.
+
 
 ### 2026-11-03 · setup · Priprema okruženja i opis projekta
 
