@@ -21,6 +21,14 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 ## Zapisi
 
 <!-- Tvoji zapisi ispod ove linije. -->
+
+### 2026-11-10 · lab-03 · API za rezultate amaterske lige
+
+- **Alat:** ChatGPT.
+- **Za što:** Pomoć pri izradi jednostavnog API-ja uz PostgreSQL i Redis, testova, dokumentacije i CI postavki, uz objašnjenja koda.
+- **Što je predložio:** Kod za unos i dohvat utakmica, Redis cache na 30 sekundi, /health provjeru oba servisa i testove sa simuliranim vezama.
+- **Što sam provjerio / ispravio:** Lokalno sam unio i dohvatio probnu utakmicu te provjerio odgovor 503 nakon zaustavljanja svakog servisa i 200 nakon oporavka. Ruff je ispravio dupli import i redoslijed importa; lint i svih 13 testova prolaze.
+- **Što sam naučio:** Ulogu baze i cachea, značenje HTTP statusa 200, 201, 422 i 503 te način provjere API-ja kroz Swagger i curl.
 ### 2026-11-03 · lab-02 · Provjera zauzeća diska
 
 - **Alat:** ChatGPT.
