@@ -22,6 +22,14 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 
 <!-- Tvoji zapisi ispod ove linije. -->
 
+### 2026-11-11 · lab-04 · Dockerfile za API
+
+- **Alat:** ChatGPT.
+- **Za što:** Pomoć pri izradi jednostavnog Dockerfilea prema uputama kolegija, uz objašnjenje naredbi.
+- **Što je predložio:** Multi-stage Dockerfile s python:3.12-slim, korisnikom app, HEALTHCHECK provjerom i .dockerignore datotekom te povezivanje servisa Docker mrežom.
+- **Što sam provjerio / ispravio:** Build je uspio; image ima 191 MB, whoami vraća app, a /health iz API kontejnera vraća status ok. Docker prikazuje healthy, pregledao sam slojeve imagea te lint i svih 13 testova prolaze.
+- **Što sam naučio:** Razliku između imagea i kontejnera, ulogu dviju faza builda, korisnika bez root ovlasti, build cachea i povezivanja kontejnera po imenima na Docker mreži.
+
 ### 2026-11-10 · lab-03 · API za rezultate amaterske lige
 
 - **Alat:** ChatGPT.

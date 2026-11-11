@@ -132,3 +132,97 @@ Provjeravaju health kombinacije, unos utakmice, validaciju podataka,
 nedostupnost baze pri unosu te dohvat iz Redisa i baze.
 
 GitHub Actions pokrece lint i testove na pull requestu.
+
+## Pokretanje API-ja u Dockeru — lab-04
+
+Dockerfile koristi dvije faze: instalaciju Python biblioteka i
+zavrsni image za pokretanje aplikacije.
+
+Koristi se python:3.12-slim, a API radi kao korisnik app (UID 10001).
+Ovisnosti se kopiraju prije aplikacijskog koda radi koristenja build cachea.
+.dockerignore izostavlja lokalne postavke, testove i razvojne datoteke.
+Lozinke se predaju pri pokretanju kroz --env-file .env.
+
+Sve naredbe izvode se iz korijenske mape repozitorija.
+
+### Build i provjera imagea
+
+```bash
+docker build -t liga-api:lab-04 app/
+docker images liga-api
+docker run --rm liga-api:lab-04 whoami
+docker history liga-api:lab-04
+```
+
+Lokalno izmjereno tijekom lab-04:
+- velicina imagea: 191 MB, manje od trazenih 300 MB;
+- whoami: app, aplikacija ne radi kao root.
+
+### Mreza i servisi
+
+Prvo pripremiti .env, PostgreSQL, Redis i tablicu prema prethodnim
+uputama za lokalno pokretanje.
+
+Sljedece naredbe izvode se samo jednom za stvaranje mreze i povezivanje
+postojecih kontejnera. Ako mreza ili veze vec postoje, preskociti taj korak.
+
+```bash
+docker network create praktikum
+docker network connect praktikum pg
+docker network connect praktikum redis
+```
+
+Pokrenuti servise i provjeriti spremnost:
+
+```bash
+docker start pg redis
+docker exec pg pg_isready -h 127.0.0.1 -U app
+docker exec redis redis-cli ping
+```
+
+Pricekati accepting connections i PONG.
+
+### Pokretanje API kontejnera
+
+Port 8000 treba biti slobodan. Lokalni make run mora biti zaustavljen.
+
+```bash
+docker run -d --name api --network praktikum --env-file .env \
+  -e POSTGRES_HOST=pg \
+  -e REDIS_URL=redis://redis:6379/0 \
+  -p 127.0.0.1:8000:8000 \
+  liga-api:lab-04
+```
+
+U Docker mrezi pg i redis su nazivi servisa.
+localhost unutar API kontejnera oznacava sam API kontejner.
+
+### Provjere
+
+```bash
+docker exec api curl -f http://localhost:8000/health
+docker ps
+curl -f http://localhost:8000/matches
+```
+
+Health provjera treba vratiti status ok i obje vrijednosti true.
+Docker HEALTHCHECK poziva /health svakih 30 sekundi.
+Provjereno je da API kontejner ima status healthy.
+
+### Zaustavljanje i ponovno pokretanje
+
+```bash
+docker stop api pg redis
+docker start pg redis
+docker start api
+```
+
+Nakon promjene Dockerfilea ili aplikacije ponovno izgraditi image,
+zaustaviti i ukloniti stari API kontejner te ponoviti docker run:
+
+```bash
+docker stop api
+docker rm api
+```
+
+PostgreSQL podatke cuva zaseban volumen praktikum-pgdata.
