@@ -22,6 +22,15 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 
 <!-- Tvoji zapisi ispod ove linije. -->
 
+### 2026-12-01 · lab-05 · Docker Compose
+
+- **Alat:** ChatGPT.
+- **Za što:** Pomoc pri izradi Compose konfiguracije i skripte za provjeru servisa.
+- **Što je predložio:** API, PostgreSQL i Redis, healthcheckove, service_healthy, named volume i automatsko ucitavanje SQL sheme.
+- **Što sam provjerio / ispravio:** Sva tri servisa su healthy i skripta vraca OK. Utakmica ostaje nakon down i up, .env nije pracen Gitom, lint i svih 13 testova prolaze.
+- **Što sam naučio:** Pokretanje stacka Composeom i provjeru trajnosti podataka.
+
+
 ### 2026-11-11 · lab-04 · Dockerfile za API
 
 - **Alat:** ChatGPT.
