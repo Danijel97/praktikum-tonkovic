@@ -226,3 +226,36 @@ docker rm api
 ```
 
 PostgreSQL podatke cuva zaseban volumen praktikum-pgdata.
+
+## Docker Compose — lab-05
+
+Postavke su u lokalnom .env prema .env.example.
+Iz korijenske mape repozitorija:
+
+```bash
+docker compose up -d --build --wait
+docker compose ps
+./scripts/healthcheck.sh
+```
+
+Compose pokrece API, PostgreSQL (db) i Redis (cache).
+API ceka healthy stanje baze i Redisa. Samo API objavljuje port 8000.
+SQL shema automatski se ucitava pri prvoj inicijalizaciji baze.
+Named volume pgdata cuva podatke nakon uklanjanja kontejnera.
+
+Provjera trajnosti podataka:
+
+```bash
+curl -fsS -X POST http://localhost:8000/matches \
+  -H "Content-Type: application/json" \
+  -d '{"home_team":"Test domacin","away_team":"Test gost","home_score":3,"away_score":2}'
+docker compose down
+docker compose up -d --wait
+./scripts/healthcheck.sh
+curl -fsS http://localhost:8000/matches
+```
+
+Provjereno: utakmica ostaje nakon down i up.
+compose stop zaustavlja kontejnere; down uklanja kontejnere i mrezu.
+down -v dodatno brise podatke baze.
+Lozinka je u .env, koji nije pracen Gitom.
