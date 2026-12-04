@@ -22,6 +22,14 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 
 <!-- Tvoji zapisi ispod ove linije. -->
 
+### 2026-12-04 · lab-06 · Build Docker imagea u CI-ju
+
+- **Alat:** ChatGPT.
+- **Za što:** Pomoć pri nadogradnji GitHub Actions workflowa za build Docker imagea na svaki PR.
+- **Što je predložio:** Zaseban build job koji čeka uspješan test job, koristi Docker Buildx i gradi image iz mape app uz push: false.
+- **Što sam provjerio / ispravio:** Lokalni lint i svih 13 testova prolaze. Docker image uspješno je izrađen lokalno. Provjera workflowa na GitHubu još slijedi.
+- **Što sam naučio:** needs povezuje jobove tako da build čeka uspješne provjere, a push: false znači da se image ne objavljuje u registry.
+
 ### 2026-12-01 · lab-05 · Docker Compose
 
 - **Alat:** ChatGPT.
@@ -29,7 +37,6 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 - **Što je predložio:** API, PostgreSQL i Redis, healthcheckove, service_healthy, named volume i automatsko ucitavanje SQL sheme.
 - **Što sam provjerio / ispravio:** Sva tri servisa su healthy i skripta vraca OK. Utakmica ostaje nakon down i up, .env nije pracen Gitom, lint i svih 13 testova prolaze.
 - **Što sam naučio:** Pokretanje stacka Composeom i provjeru trajnosti podataka.
-
 
 ### 2026-11-11 · lab-04 · Dockerfile za API
 
@@ -46,6 +53,7 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 - **Što je predložio:** Kod za unos i dohvat utakmica, Redis cache na 30 sekundi, /health provjeru oba servisa i testove sa simuliranim vezama.
 - **Što sam provjerio / ispravio:** Lokalno sam unio i dohvatio probnu utakmicu te provjerio odgovor 503 nakon zaustavljanja svakog servisa i 200 nakon oporavka. Ruff je ispravio dupli import i redoslijed importa; lint i svih 13 testova prolaze.
 - **Što sam naučio:** Ulogu baze i cachea, značenje HTTP statusa 200, 201, 422 i 503 te način provjere API-ja kroz Swagger i curl.
+
 ### 2026-11-03 · lab-02 · Provjera zauzeća diska
 
 - **Alat:** ChatGPT.
@@ -53,7 +61,6 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 - **Što je predložio:** Skriptu scripts/check-disk.sh s podesivim pragom, provjerom unosa i izlaznim kodovima 0, 1 i 2.
 - **Što sam provjerio / ispravio:** Provjera sintakse prošla je bez greške. Dva uzastopna pokretanja vratila su 0, prag 0 vratio je upozorenje i kod 1, a unos abc grešku i kod 2.
 - **Što sam naučio:** Kako pročitati zauzeće diska, usporediti ga s pragom i izlaznim kodom razlikovati uspjeh, upozorenje i grešku.
-
 
 ### 2026-11-03 · setup · Priprema okruženja i opis projekta
 
