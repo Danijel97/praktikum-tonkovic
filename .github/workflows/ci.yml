@@ -26,9 +26,23 @@ jobs:
       - name: Test
         run: python -m pytest -q
 
-  # TODO (6. tjedan): build Docker imagea
-  #   - docker/setup-buildx-action
-  #   - docker/build-push-action (push: false na PR-u)
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v7
+        with:
+          context: ./app
+          file: ./app/Dockerfile
+          push: false
+          tags: praktikum-tonkovic:ci
 
   # TODO (7. tjedan): push imagea u GHCR na merge u main
   #   - docker/login-action s ${{ secrets.GITHUB_TOKEN }}
