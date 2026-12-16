@@ -1,0 +1,4 @@
+services:
+  api:
+    image: ghcr.io/danijel97/praktikum-tonkovic:${IMAGE_TAG:-latest}
+    pull_policy: always
