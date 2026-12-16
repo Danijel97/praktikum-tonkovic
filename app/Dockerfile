@@ -8,6 +8,9 @@ RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 # Druga faza: pokretanje aplikacije.
 FROM python:3.12-slim
 
+ARG APP_VERSION=dev
+ENV APP_VERSION=$APP_VERSION
+
 WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE=1

@@ -22,6 +22,15 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 
 <!-- Tvoji zapisi ispod ove linije. -->
 
+### 2026-12-16 · lab-07 · Objava imagea u GHCR
+
+- **Alat:** ChatGPT.
+- **Za što:** Nadogradnja CI-ja za objavu Docker imagea u GHCR nakon mergea u main i priprema staging konfiguracije.
+- **Što je predložio:** Prijavu GITHUB_TOKEN-om, packages: write, tagove SHA i latest te APP_VERSION upisan tijekom builda.
+- **Što sam provjerio / ispravio:** Lint i svih 13 testova prolaze. Lokalni build uspijeva, printenv vraća lab-07-check, a staging Compose konfiguracija prolazi validaciju. APP_VERSION uklonjen je iz .env i .env.example prema profesorovu ispravku. Provjera GHCR objave i staginga slijedi nakon mergea.
+- **Što sam naučio:** Razliku između provjere imagea na PR-u i objave nakon mergea te kako runtime varijabla može pregaziti verziju iz imagea.
+
+
 ### 2026-12-04 · lab-06 · Build Docker imagea u CI-ju
 
 - **Alat:** ChatGPT.
