@@ -1,0 +1,6 @@
+---
+- name: Priprema paketa i datoteka
+  ansible.builtin.import_playbook: 01-paketi.yml
+
+- name: Konfiguracija web servera
+  ansible.builtin.import_playbook: 02-nginx.yml

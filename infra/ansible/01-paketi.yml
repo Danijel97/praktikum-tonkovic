@@ -1,0 +1,45 @@
+---
+- name: Pripremi web servere
+  hosts: web
+  become: true
+  vars:
+    paketi:
+      - nginx
+      - curl
+      - procps
+
+  pre_tasks:
+    - name: Provjeri postoje li popisi paketa
+      ansible.builtin.find:
+        paths: /var/lib/apt/lists
+        patterns: "*_Packages*"
+      register: apt_popisi
+
+    - name: Preuzmi popise ako nedostaju
+      ansible.builtin.apt:
+        update_cache: true
+      when: apt_popisi.matched == 0
+
+  tasks:
+    - name: Instaliraj potrebne pakete
+      ansible.builtin.apt:
+        name: "{{ paketi }}"
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Pripremi direktorij web stranice
+      ansible.builtin.file:
+        path: /var/www/liga
+        state: directory
+        owner: www-data
+        group: www-data
+        mode: "0755"
+
+    - name: Postavi health datoteku
+      ansible.builtin.copy:
+        content: "ok {{ inventory_hostname }}\n"
+        dest: /var/www/liga/health
+        owner: www-data
+        group: www-data
+        mode: "0644"

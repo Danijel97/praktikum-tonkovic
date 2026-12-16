@@ -22,3 +22,5 @@ Thumbs.db
 
 # Helm
 helm/**/charts/*.tgz
+
+infra/ansible/.ssh/
