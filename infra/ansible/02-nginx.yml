@@ -1,0 +1,55 @@
+---
+- name: Konfiguriraj i provjeri nginx
+  hosts: web
+  become: true
+  vars:
+    naslov: "Rezultati amaterske lige"
+
+  tasks:
+    - name: Postavi pocetnu stranicu iz predloska
+      ansible.builtin.template:
+        src: index.html.j2
+        dest: /var/www/liga/index.html
+        owner: www-data
+        group: www-data
+        mode: "0644"
+      notify: Ponovno ucitaj nginx
+
+    - name: Postavi nginx konfiguraciju iz predloska
+      ansible.builtin.template:
+        src: nginx.conf.j2
+        dest: /etc/nginx/sites-available/default
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Ponovno ucitaj nginx
+
+    - name: Pokreni nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+        use: sysvinit
+
+    - name: Izvrsi handlere prije HTTP provjere
+      ansible.builtin.meta: flush_handlers
+
+    - name: Provjeri health endpoint
+      ansible.builtin.uri:
+        url: http://127.0.0.1/health
+        status_code: 200
+        return_content: true
+      register: health_odgovor
+
+    - name: Provjeri identitet servera u odgovoru
+      ansible.builtin.assert:
+        that:
+          - health_odgovor.content | trim == 'ok ' ~ inventory_hostname
+        success_msg: "Health provjera uspjesna."
+
+  handlers:
+    - name: Ponovno ucitaj nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded
+        use: sysvinit

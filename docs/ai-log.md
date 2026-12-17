@@ -22,6 +22,16 @@ Ocjenjuje se **iskrenost i kritičnost**, ne koliko si AI koristio.
 
 <!-- Tvoji zapisi ispod ove linije. -->
 
+### 2026-12-16 · lab-08 · Ansible web serveri
+
+- **Alat:** ChatGPT.
+- **Za što:** Pomoć pri pripremi testnih servera i dva jednostavna Ansible playbooka.
+- **Što je predložio:** SSH inventory, module apt, file, copy, template i service, varijablu naslov te handler za nginx.
+- **Što sam provjerio / ispravio:** Oba servera vraćaju pong. Nakon greške instalacije dodana je provjera nedostajućih APT popisa. Prvo uspješno pokretanje daje changed=8, drugo changed=0 za oba servera, bez grešaka; HTTP provjere u playbooku prolaze.
+- **Što sam naučio:** Inventory grupira servere, predložak koristi varijable, handler reagira na promjene, a changed=0 potvrđuje idempotentnost.
+
+
+
 ### 2026-12-16 · lab-07 · Objava imagea u GHCR
 
 - **Alat:** ChatGPT.
